@@ -4,7 +4,7 @@ type: index
 aliases: ["MCU全系列硬件知识库导航","全局索引"]
 tags: ["企业MCU","全局导航","索引"]
 created: 2026-08-10
-updated: 2026-09-09
+updated: 2026-11-27
 ---
 
 # 企业全系列 MCU 硬件综合知识库 —— 全局导航索引
@@ -56,7 +56,8 @@ updated: 2026-09-09
 - 外设专项（13 页，`wiki/mcu/all/peripheral/` 下 `SF32LB57_Peripheral_*`）：电源 / GPIO / 时钟 / GPADC / 音频 / 蓝牙射频 / 串口(UART-I2C-SPI-CAN) / 存储(MPI-SD-eMMC) / 定时器PWM / 显示与图形(ePicasso·LCD·DCMI·eZip) / USB / 温度传感器(TSEN) / 安全与加速(AES·SM4·HASH·CRC·TRNG·efusec·CORDIC)（两系列共用；**双系列电源引脚差异见 [[SF32LB57_Peripheral_Power]]**；TSEN 与 Security 两页由 UM5701 导入新增）
 - 引脚复用矩阵（PINMUX，1 页，`wiki/mcu/all/pinmux/SF32LB57_Pinmux.md`）：**已按官方 `pinmux - 202600901.xlsx` 逐行转录**——大核 GPIO Group A（PA00–PA57，QFN68=46 / QFN80·BGA112=58 GPIO）完整复用总表 + matrix index（160 交叉信号）+ LCD mux（IF_SEL/DPI）；电池与 3.3V 两系列共用同一套大核 GPIO 复用矩阵。原件已归档 `raw/mcu/all_chip/pinmux/`
 - 校验规则（3 条，`wiki/mcu/all/check_rules/` 下 `CR_SF32LB57_*`）：**双系列电源引脚匹配（致命）** / **绝对最大额定值与 IO 约束（严重）** / [[CR_SF32LB57_VDD_VOUT1_Capacitor|VDD_VOUT1 电容规格（严重，10µF/6.3V，与 52 家族 4.7µF 不同）]]
-- 通用（跨家族）校验规则（1 条）：[[CR_Audio_ADC_Input]]——**音频 ADC 输入要求**：单端/差分隔直电容（≥2.2µF）、输入范围随增益变化（单端 ±0.68V / 差分 ±1.35V @0dB，再除以增益）、IO 耐压 3.3V（绝对最大 3.63V）、信号地与芯片地共地；适用于**所有带音频 ADC 的思澈 MCU**（SF32LB52 / SF32LB57 已导入并适用）
+- 通用（跨家族）校验规则（2 条）：[[CR_Audio_ADC_Input]]——**音频 ADC 输入要求**：单端/差分隔直电容（≥2.2µF）、输入范围随增益变化（单端 ±0.68V / 差分 ±1.35V @0dB，再除以增益）、IO 耐压 3.3V（绝对最大 3.63V）、信号地与芯片地共地；适用于**所有带音频 ADC 的思澈 MCU**（SF32LB52 / SF32LB57 已导入并适用）｜[[CR_GPIO_Default_PUPD]]——**思澈全系 GPIO 上电/复位默认态与低有效接口处理**（默认 PU 管脚，或默认 PD 管脚外部上拉 ≤5.1kΩ；2026-11-27 扩为全系列）
+- 思澈全系通用设计规范（1 条）：[[DR_GPIO_DefaultPUPD_HighZ]]——所有内部有默认上下拉的 GPIO 在上电/复位时恢复到默认状态；低电平触发通讯事件且必须保持高电平时，**优先选默认 PU 管脚**，或**默认 PD 管脚外部上拉 ≤5.1kΩ**；适用于思澈科技所有系列 MCU（52 / 57 及后续系列），对应审图规则见 [[CR_GPIO_Default_PUPD]]
 - 硬件设计指南（Hardware Design Guide，全系列 1 份，`wiki/mcu/all/hardware_design_guide/SF32LB57_Hardware_Design_Guide.md`）：SiFli 官方 wiki 硬件设计指南，**3.3V 供电系列（SF32LB57X）与 电池供电系列（SF32LB57x）共用**，含芯片基本介绍（命名·封装·Pinout）/ 原理图设计（电源·时钟·存储·射频·GPIO·多媒体·通用接口·调试下载·产线·最小系统）/ PCB 设计（叠层·电源·时钟·射频·模拟·高速·EMI&ESD）/ 设计自查全章节，74 张图已本地化至 `raw/mcu/all_chip/hw_design/images/57x/`
 - 用户手册（UM）：**已导入 UM5701-SF32LB57x-CN V0.1**（双系列共用，见来源摘要 [[UM5701-SF32LB57x-用户手册_V0p1]]）；规格书已更新至 **DS5701/DS5702 V0.2.3（2026-11-19，最小系统图 V3 + 处理器功耗两册对调修正 + SWD 引脚对调 + 订购信息调整）**；尚未导入：官方 Checklist、参考设计原理图
 

@@ -64,6 +64,7 @@ SF32LB57 家族 GPIO 与 IO 电气特性。**两系列 IO 电气特性完全相�
 - 内部上下拉典型 10kΩ（7~20kΩ），精密/低功耗场合优先外部电阻。
 - **pin22（3.3V QFN68）为 NC，必须悬空**，不可作 GPIO。
 - **PA34 电源键（PWRKEY）**：默认带 PWRKEY 硬件功能（长按高电平触发复位）；需当普通 GPIO 时，将 **PMUC WER.PWRKEY 置 0** 关闭该功能后无高电平时长限制（见 [[DR_PA34_PowerKey_GPIO]]）。
+- **全系列通用：低有效接口的上电/复位默认态**（2026-11-27 用户确认，适用于思澈科技所有系列 MCU）：所有内部有默认上下拉的 GPIO，在上电或复位时都会恢复到默认状态（PU / PD / No Pull）。若外部接口在**低电平时触发通讯事件**、上电/复位期间**必须保持高电平**，则① 优先选**默认 PU** 的 GPIO；② 若选**默认 PD** 的 GPIO，必须外部上拉一个电阻，**阻值 ≤5.1kΩ**。详见 [[DR_GPIO_DefaultPUPD_HighZ]]、[[CR_GPIO_Default_PUPD]]。
 
 ## 5. UM5701 V0.1 补充（寄存器级手册）
 - **PA21 在 QFN68 未引出**（UM Table 5-1）：故 QFN68（两系列）做 Hibernate 合封存储供电控制须用 **PA11（MPI2_VDD_EN/SD_VDD_EN，默认 PU）** 替代；QFN80/BGA112 版本 PA21 可用（详见 [[CR_Hibernate_SiP_Supply]]）。修正旧「PA21 仅 3.3V 有」口径（原指 52 家族）。
